@@ -7,6 +7,7 @@ from pinecone import Pinecone
 api_key = os.getenv("PINECONE_API_KEY")
 if not api_key:
     raise ValueError("PINECONE_API_KEY value not set")
+api_key = api_key.strip()
     
 pc = Pinecone(api_key=api_key)
 pinecone_index = pc.Index("jain-chatbot")
