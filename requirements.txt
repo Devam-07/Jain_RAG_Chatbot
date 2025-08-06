@@ -1,10 +1,11 @@
 fastapi>=0.104.0
 uvicorn>=0.24.0
 pydantic>=2.0.0
-langchain-huggingface
-langchain-chroma
-huggingface-hub
 requests
-chromadb
-sentence-transformers
+sentence-transformers>=2.2.2
+torch>=1.11.0+cpu -f https://download.pytorch.org/whl/torch_stable.html
+langchain-chroma
+langchain-huggingface
 pinecone
+huggingface-hub
+chromadb
