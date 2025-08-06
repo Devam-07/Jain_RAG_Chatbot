@@ -7,4 +7,3 @@ huggingface-hub
 requests
 chromadb
 sentence-transformers
-pinecone
