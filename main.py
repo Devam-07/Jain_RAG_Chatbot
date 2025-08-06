@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import logging
 import os
-from rag import get_relevant_context, query_llm, test_pinecone_connection
+from rag import get_relevant_context, query_llm
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -37,36 +37,11 @@ class QueryResponse(BaseModel):
     response: str
     status: str = "success"
 
-@app.on_event("startup")
-async def startup_event():
-    """Test Pinecone connection on startup"""
-    logger.info("Starting up RAG Chatbot API...")
-    try:
-        if test_pinecone_connection():
-            logger.info("Pinecone connection successful")
-        else:
-            logger.warning("Pinecone connection test failed")
-    except Exception as e:
-        logger.error(f"Startup error: {e}")
-
 @app.get("/")
 def read_root():
     """Health check endpoint"""
     return {"message": "RAG Chatbot API is running with Pinecone!", "status": "healthy"}
 
-@app.get("/health")
-def health_check():
-    """Health check for monitoring"""
-    try:
-        # Quick Pinecone connectivity test
-        pinecone_status = test_pinecone_connection()
-        return {
-            "status": "healthy" if pinecone_status else "degraded",
-            "pinecone_connected": pinecone_status
-        }
-    except Exception as e:
-        logger.error(f"Health check failed: {e}")
-        return {"status": "unhealthy", "error": str(e)}
 
 @app.post("/query", response_model=QueryResponse)
 def ask_question(request: QueryRequest):
