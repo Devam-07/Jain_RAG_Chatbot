@@ -11,15 +11,6 @@ api_key = api_key.strip()
 pc = Pinecone(api_key=api_key)
 pinecone_index = pc.Index("jain-chatbot")
 
-# Changed: Initialize as None instead of loading immediately
-embedding_model = None
-
-def get_embedding_model():
-    """Lazy load the embedding model only when needed"""
-    global embedding_model
-    if embedding_model is None:
-        embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
-    return embedding_model
 
 def huggingFaceHub(query):
     hf_token = os.getenv("HUGGINGFACETOKEN")
@@ -36,24 +27,32 @@ def huggingFaceHub(query):
     )
     return completion.choices[0].message.content
 
-def get_relevant_context(query_text):
+def get_context_from_query(query_text):
     try:
-        # Changed: Get model through lazy loader
-        model = get_embedding_model()
-        # Generate embedding for query
-        query_embedding = model.encode([query_text])[0].tolist()
+        hf_token = os.getenv("HUGGINGFACETOKEN")
+        
+        # Generate embedding for query using HF API
+        url = "https://router.huggingface.co/hf-inference/models/sentence-transformers/all-MiniLM-L6-v2/pipeline/feature-extraction"
+        headers = {"Authorization": f"Bearer {hf_token}"}
+        
+        response = requests.post(url, headers=headers, json={"inputs": query_text, "options":{"wait_for_model":True}})
+        query_embedding = response.json()
+        
         # Search Pinecone
         results = pinecone_index.query(
             vector=query_embedding,
             top_k=5,
             include_metadata=True
         )
+        
         # Format results
         if not results['matches']:
             return ""
+            
         # Extract text from Pinecone results
         context = "\n\n---\n\n".join([match['metadata']['text'] for match in results['matches']])
         return context
+        
     except Exception as e:
         print(f"Error retrieving context: {e}")
         return ""
