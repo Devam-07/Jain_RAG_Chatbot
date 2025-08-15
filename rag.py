@@ -2,6 +2,7 @@ from sentence_transformers import SentenceTransformer  # Added missing import
 from huggingface_hub import InferenceClient
 import os
 from pinecone import Pinecone
+import requests
 
 api_key = os.getenv("PINECONE_API_KEY")
 if not api_key:
@@ -27,7 +28,7 @@ def huggingFaceHub(query):
     )
     return completion.choices[0].message.content
 
-def get_context_from_query(query_text):
+def get_relevant_context(query_text):
     try:
         hf_token = os.getenv("HUGGINGFACETOKEN")
         
