@@ -18,7 +18,7 @@ app = FastAPI(
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://dynamic-cactus-17827d.netlify.app"],  
+    allow_origins=["https://famous-kitsune-229f15.netlify.app"],  
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
