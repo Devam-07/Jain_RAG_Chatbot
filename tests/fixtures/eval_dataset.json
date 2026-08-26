@@ -1,0 +1,189 @@
+{
+  "retrieval": [
+    {
+      "id": "mahavrata",
+      "query": "What are the five great vows (Mahavrata) in Jainism?",
+      "relevant_substrings": [
+        "Ahimsa Mah\u00e4-vrata",
+        "five Mah\u00e4-vratas"
+      ],
+      "k": 5
+    },
+    {
+      "id": "ahimsa_vow",
+      "query": "What is Ahimsa in Jainism?",
+      "relevant_substrings": [
+        "Ahimsa Mah\u00e4-vrata",
+        "abstaining from the commission of five sins"
+      ],
+      "k": 5
+    },
+    {
+      "id": "siddhas",
+      "query": "Who are the Siddhas?",
+      "relevant_substrings": [
+        "liberated",
+        "Moksha",
+        "Siddha-loka"
+      ],
+      "k": 5
+    },
+    {
+      "id": "tirthankara",
+      "query": "What is a Tirthankara?",
+      "relevant_substrings": [
+        "Tirthankar",
+        "Arihanta refers to Tirthankar"
+      ],
+      "k": 5
+    },
+    {
+      "id": "karma_types",
+      "query": "What are the eight species of Prakriti Bandha in Jain karma?",
+      "relevant_substrings": [
+        "eight species of Nature Bondage",
+        "Prakriti Bandha"
+      ],
+      "k": 5
+    },
+    {
+      "id": "namaskar_mantra",
+      "query": "What prayer begins with Namo Arihant\u00e4nam and Namo Siddh\u00e4nam?",
+      "relevant_substrings": [
+        "Namask\u00e4r Mah\u00e4mantra",
+        "Namo Arihant\u00e4nam"
+      ],
+      "k": 5
+    },
+    {
+      "id": "jain_philosophy",
+      "query": "What is the fundamental philosophy of Jainism?",
+      "relevant_substrings": [
+        "attachment and aversion",
+        "path of liberation"
+      ],
+      "k": 5
+    },
+    {
+      "id": "samayika",
+      "query": "What is Samayika in Jain practice?",
+      "relevant_substrings": [
+        "S\u00e4m\u00e4yika",
+        "undisturbed solitude"
+      ],
+      "k": 5
+    },
+    {
+      "id": "moksha",
+      "query": "What is Moksha liberation from all Karma?",
+      "relevant_substrings": [
+        "Moksha (Liberation from all Karma)",
+        "Liberated soul"
+      ],
+      "k": 5
+    },
+    {
+      "id": "aparigraha",
+      "query": "What is the Aparigraha vow?",
+      "relevant_substrings": [
+        "Complete renunciation of all sense of attachment is Aparigraha",
+        "Aparigraha Vrata"
+      ],
+      "k": 5
+    },
+    {
+      "id": "keval_jnana",
+      "query": "What is Keval-jnana?",
+      "relevant_substrings": [
+        "Keval-jn\u00e4n",
+        "omniscience"
+      ],
+      "k": 5
+    },
+    {
+      "id": "panch_parmeshthi",
+      "query": "Who are the Pancha Parmeshthis?",
+      "relevant_substrings": [
+        "Pancha Parmeshtis",
+        "Five Reverend Personalities"
+      ],
+      "k": 5
+    }
+  ],
+  "generation": [
+    {
+      "id": "mahavrata_gen",
+      "query": "What are the five great vows (Mahavrata) in Jainism?",
+      "expected_answer": "Ahimsa is described as the first and foremost of the five Mahavratas prescribed by Jainism. The Mahavrata vows guide ascetics to abstain from harmful actions of mind, speech, and body.",
+      "min_semantic_similarity": 0.55
+    },
+    {
+      "id": "siddhas_gen",
+      "query": "Who are the Siddhas?",
+      "expected_answer": "Siddhas are liberated souls who have attained Moksha after becoming free from karma. They reach Siddha-loka at the top of the universe as pure, passionless souls.",
+      "min_semantic_similarity": 0.55
+    },
+    {
+      "id": "tirthankara_gen",
+      "query": "What is a Tirthankara?",
+      "expected_answer": "A Tirthankara is a Kevali who attains omniscience and reestablishes the Jain Sangha of sadhus, sadhvis, shravaks, and shravikas.",
+      "min_semantic_similarity": 0.5
+    },
+    {
+      "id": "karma_gen",
+      "query": "What are the eight species of Prakriti Bandha in Jain karma?",
+      "expected_answer": "Jain texts broadly categorize karma bondage into eight species or types of Prakriti Bandha, though karma bondage itself has innumerable variations.",
+      "min_semantic_similarity": 0.5
+    },
+    {
+      "id": "samayika_gen",
+      "query": "What is Samayika in Jain practice?",
+      "expected_answer": "Samayika is a practice of equanimity performed in solitude without attachment or aversion, helping a householder adopt an ascetic-like state during the practice period.",
+      "min_semantic_similarity": 0.5
+    },
+    {
+      "id": "moksha_gen",
+      "query": "What is Moksha liberation from all Karma?",
+      "expected_answer": "Moksha is the complete purity of the soul, attained when the soul is liberated from all eight types of karma.",
+      "min_semantic_similarity": 0.55
+    }
+  ],
+  "e2e": [
+    {
+      "id": "mahavrata_e2e",
+      "query": "What are the five great vows (Mahavrata) in Jainism?",
+      "rubric": "The answer should explain that Mahavrata are major vows in Jainism and mention Ahimsa as central among them, staying grounded in the retrieved context.",
+      "min_judge_score": 4
+    },
+    {
+      "id": "siddhas_e2e",
+      "query": "Who are the Siddhas?",
+      "rubric": "The answer should describe Siddhas as liberated souls who attained Moksha and are free from karma, without inventing facts outside the context.",
+      "min_judge_score": 4
+    },
+    {
+      "id": "tirthankara_e2e",
+      "query": "What is a Tirthankara?",
+      "rubric": "The answer should identify Tirthankaras as enlightened teachers who attain Keval-jnana and reestablish the Jain Sangha.",
+      "min_judge_score": 4
+    },
+    {
+      "id": "karma_e2e",
+      "query": "What are the eight species of Prakriti Bandha in Jain karma?",
+      "rubric": "The answer should mention the eight broad species of karma bondage (Prakriti Bandha) described in Jain philosophy.",
+      "min_judge_score": 4
+    },
+    {
+      "id": "namaskar_e2e",
+      "query": "What prayer begins with Namo Arihantänam and Namo Siddhänam?",
+      "rubric": "The answer should describe the Namaskar mantra as a prayer honoring Arihantas, Siddhas, Acharyas, Upadhyayas, and Sadhus/Sadhvis.",
+      "min_judge_score": 4
+    },
+    {
+      "id": "aparigraha_e2e",
+      "query": "What is the Aparigraha vow?",
+      "rubric": "The answer should define Aparigraha as non-possessiveness and explain its connection to reducing attachment and practicing Ahimsa.",
+      "min_judge_score": 4
+    }
+  ]
+}
