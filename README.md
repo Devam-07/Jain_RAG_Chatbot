@@ -131,10 +131,6 @@ tests/
 └── test_api.py                          # FastAPI smoke tests (mocked)
 ```
 
-## Cloud Agent
-
-This repository includes [`.cursor/environment.json`](.cursor/environment.json) for Cursor Cloud Agents. It installs dependencies and starts the API server automatically.
-
 ## Project layout
 
 ```
